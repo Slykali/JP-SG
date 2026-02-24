@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# PyInstaller
+build/
+dist/
+*.spec.bak
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# App data (optional - uncomment if you don't want to track these)
+# pending/
+# accepted/
+# rejected/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Secrets (do not commit)
+skygallery1.json
+skygallery1/client_secrets.json
+.screener_password
+
+# Node
+node_modules/
+
+# Build / Tauri
+dist/
+**/src-tauri/target/
+**/target/
+
+# Rust (target already above)

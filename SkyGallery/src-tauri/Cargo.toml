@@ -1,0 +1,17 @@
+[package]
+name = "skygallery"
+version = "1.0.0"
+description = "SkyGallery - Aviation & Automotive Photography"
+authors = ["Sky Gallery Team"]
+license = "MIT"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2.0", features = [] }
+
+[dependencies]
+tauri = { version = "2.0", features = [] }
+tauri-plugin-shell = "2.0"
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]

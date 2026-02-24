@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Apple-inspired design tokens */
+@layer base {
+  :root {
+    /* Light — Apple-style warm neutrals */
+    --background: 0 0% 98%;
+    --foreground: 0 0% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 0 0% 94%;
+    --accent-foreground: 0 0% 9%;
+    --border: 0 0% 89%;
+    --input: 0 0% 89%;
+    --ring: 211 100% 50%;
+    --sidebar: 0 0% 97%;
+    --sidebar-foreground: 0 0% 9%;
+    --primary: 211 100% 50%;
+    --primary-foreground: 0 0% 100%;
+  }
+  .dark {
+    /* Dark — Apple-style deep blacks with subtle warmth */
+    --background: 0 0% 7%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 98%;
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 63%;
+    --accent: 0 0% 18%;
+    --accent-foreground: 0 0% 98%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 211 100% 50%;
+    --sidebar: 0 0% 6%;
+    --sidebar-foreground: 0 0% 98%;
+    --primary: 211 100% 50%;
+    --primary-foreground: 0 0% 100%;
+  }
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply antialiased;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  html[data-font-size="sm"] { font-size: 14px; }
+  html[data-font-size="base"] { font-size: 16px; }
+  html[data-font-size="lg"] { font-size: 18px; }
+  html[data-density="compact"] .density-padding { padding: 0.5rem; gap: 0.5rem; }
+  html[data-density="comfortable"] .density-padding { padding: 0.75rem; gap: 0.75rem; }
+  html[data-density="spacious"] .density-padding { padding: 1rem; gap: 1rem; }
+  html[data-sidebar="collapsed"] [data-sidebar-label] { @apply sr-only; }
+  body {
+    @apply bg-background text-foreground font-sans transition-colors duration-300;
+    letter-spacing: -0.011em;
+  }
+  #root {
+    @apply min-h-screen min-h-0;
+  }
+  #root:has([data-app-shell]) {
+    @apply h-screen overflow-hidden;
+  }
+  /* Apple-style selection */
+  ::selection {
+    @apply bg-primary/20 text-foreground;
+  }
+}

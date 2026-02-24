@@ -1,0 +1,161 @@
+// SkyGallery - Prisma schema for SQLite
+// Entities: Photo, User, Aircraft, Car, Tag, Comment, Like, ModerationDecision
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  email        String?  @unique // optional for backward compat; ejesulosuloeje@gmail.com => admin
+  passwordHash String?  // null = legacy user; set on register / admin set
+  displayName  String?
+  role         String   @default("user") // admin | mod | user
+  banned       Boolean  @default(false)
+  cameraModel  String?
+  bio          String?
+  instagramUsername String?
+  twitterUsername   String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  photos   Photo[]
+  comments Comment[]
+  likes    Like[]
+  passwordResetTokens PasswordResetToken[]
+}
+
+// Şifremi unuttum: tek kullanımlık token ile sıfırlama
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model Aircraft {
+  id         String  @id @default(cuid())
+  registration String @unique // tail number
+  type       String? // aircraft type
+  airline    String?
+  createdAt  DateTime @default(now())
+
+  photos Photo[]
+}
+
+model Car {
+  id        String  @id @default(cuid())
+  make      String?
+  model     String?
+  year      Int?
+  createdAt DateTime @default(now())
+
+  photos Photo[]
+}
+
+model Tag {
+  id   String @id @default(cuid())
+  name String @unique
+  photos PhotoTag[]
+}
+
+model PhotoTag {
+  photoId String
+  tagId   String
+  photo   Photo @relation(fields: [photoId], references: [id], onDelete: Cascade)
+  tag     Tag   @relation(fields: [tagId], references: [id], onDelete: Cascade)
+  @@id([photoId, tagId])
+}
+
+model Photo {
+  id             String   @id @default(cuid())
+  filename       String
+  originalPath   String   // path in app-managed folder
+  thumbnailPath  String?
+  status         String   @default("PENDING") // PENDING | APPROVED | REJECTED
+
+  // EXIF
+  cameraMake     String?
+  cameraModel    String?
+  lensModel      String?
+  focalLength    Float?
+  shutterSpeed   String?
+  iso            Int?
+  dateTaken      DateTime?
+
+  // Subject
+  aircraftId     String?
+  aircraft       Aircraft? @relation(fields: [aircraftId], references: [id])
+  carId          String?
+  car            Car?     @relation(fields: [carId], references: [id])
+  airport        String?
+  userId         String?
+  user           User?    @relation(fields: [userId], references: [id])
+
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  tags        PhotoTag[]
+  comments    Comment[]
+  likes       Like[]
+  moderation  ModerationDecision[]
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  content   String
+  photoId   String
+  photo     Photo    @relation(fields: [photoId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model Like {
+  id        String   @id @default(cuid())
+  photoId   String
+  photo     Photo    @relation(fields: [photoId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+
+  @@unique([photoId, userId])
+}
+
+model ModerationDecision {
+  id          String   @id @default(cuid())
+  photoId     String
+  photo       Photo    @relation(fields: [photoId], references: [id], onDelete: Cascade)
+  decision    String   // APPROVED | REJECTED
+  reason      String?
+  moderatorId String?
+  createdAt   DateTime @default(now())
+}
+
+model Report {
+  id         String   @id @default(cuid())
+  photoId    String
+  reason     String
+  reporterId String
+  status     String   @default("OPEN") // OPEN | RESOLVED
+  createdAt  DateTime @default(now())
+}
+
+// Admin-created screener passwords: one-time, 7-day, or unlimited. Used to log in as screener.
+model ScreenerPassword {
+  id           String    @id @default(cuid())
+  passwordHash String
+  type         String    // one_time | 7_day | unlimited
+  expiresAt    DateTime? // null for unlimited; set for 7_day; one_time invalidated via usedAt
+  usedAt       DateTime? // set when one-time is used
+  createdById  String?   // admin who created it
+  createdAt    DateTime  @default(now())
+}

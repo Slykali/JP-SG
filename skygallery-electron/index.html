@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sky Gallery - Professional Aircraft Photography</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Screen (shown first) -->
+        <div id="login-screen" class="screen active">
+            <div class="login-container">
+                <div class="login-box">
+                    <h1>✈️ Sky Gallery</h1>
+                    <p class="tagline">Professional Aircraft Photography Platform</p>
+                    
+                    <form id="login-form">
+                        <input type="email" id="email" placeholder="Email" required>
+                        <input type="password" id="password" placeholder="Password" required>
+                        <label class="remember-me">
+                            <input type="checkbox" id="remember"> Remember me
+                        </label>
+                        <button type="submit">Login</button>
+                        <p class="signup-link">Don't have an account? <a href="#" id="show-signup">Sign up</a></p>
+                    </form>
+                    
+                    <form id="signup-form" class="hidden">
+                        <h2>Create Account</h2>
+                        <input type="email" id="signup-email" placeholder="Email" required>
+                        <input type="password" id="signup-password" placeholder="Password" required>
+                        <input type="text" id="photographer-name" placeholder="Photographer Name" required>
+                        <input type="text" id="full-name" placeholder="Full Name">
+                        <button type="submit">Sign Up</button>
+                        <p class="signup-link">Already have an account? <a href="#" id="show-login">Login</a></p>
+                    </form>
+                    
+                    <div id="login-status" class="status-message"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main App Screen -->
+        <div id="main-screen" class="screen">
+            <div class="app-container">
+                <!-- Sidebar -->
+                <aside id="sidebar" class="sidebar">
+                    <div class="logo">✈️ Sky Gallery</div>
+                    <p class="tagline">Cloud aircraft photo platform</p>
+                    
+                    <div id="user-card" class="user-card">
+                        <div id="user-avatar">👤</div>
+                        <div id="user-info">
+                            <div id="user-name">Loading...</div>
+                            <div id="user-role">User</div>
+                        </div>
+                    </div>
+                    
+                    <nav class="nav-menu">
+                        <button class="nav-btn active" data-page="gallery">
+                            🖼️ Gallery Preview
+                        </button>
+                        <button class="nav-btn" data-page="gallery-window">
+                            🖼️ Browse Gallery
+                        </button>
+                        <button class="nav-btn" data-page="upload">
+                            📷 Upload Photo
+                        </button>
+                        <button class="nav-btn" data-page="account">
+                            ⚙️ Account
+                        </button>
+                    </nav>
+                    
+                    <div class="connection-status">
+                        <span id="cloud-status" class="status-badge disconnected">● Cloud Disconnected</span>
+                    </div>
+                    
+                    <button id="logout-btn" class="logout-btn">Logout</button>
+                </aside>
+                
+                <!-- Main Content -->
+                <main class="main-content">
+                    <div id="gallery-page" class="page active">
+                        <h1>Gallery Preview</h1>
+                        <div id="gallery-grid" class="gallery-grid">
+                            <div class="loading">Loading gallery...</div>
+                        </div>
+                    </div>
+                    
+                    <div id="upload-page" class="page">
+                        <h1>Upload Photo</h1>
+                        <form id="upload-form">
+                            <input type="file" id="photo-file" accept="image/*" required>
+                            <input type="text" id="airport" placeholder="Airport Code (e.g., LTFM)" required>
+                            <input type="text" id="aircraft-model" placeholder="Aircraft Model" required>
+                            <input type="text" id="airline" placeholder="Airline" required>
+                            <input type="text" id="registration" placeholder="Registration (e.g., TC-ABC)" required>
+                            <button type="submit">Upload</button>
+                        </form>
+                    </div>
+                    
+                    <div id="account-page" class="page">
+                        <h1>Account Settings</h1>
+                        <div id="account-info"></div>
+                    </div>
+                </main>
+            </div>
+            
+            <!-- Screener Button (hidden by default) -->
+            <button id="screener-btn" class="screener-btn hidden">👀</button>
+        </div>
+        
+        <!-- Screener Panel Modal -->
+        <div id="screener-modal" class="modal hidden">
+            <div class="modal-content screener-content">
+                <div class="modal-header">
+                    <h2>👀 Screener Panel</h2>
+                    <button class="close-btn" onclick="closeScreenerPanel()">×</button>
+                </div>
+                <div class="screener-layout">
+                    <div class="screener-left">
+                        <h3>Pending Photos</h3>
+                        <div id="pending-list" class="pending-list"></div>
+                    </div>
+                    <div class="screener-right">
+                        <div id="screener-preview" class="screener-preview">
+                            <p>Select a photo to review</p>
+                        </div>
+                        <div id="screener-info" class="screener-info"></div>
+                        <div class="screener-actions">
+                            <select id="reject-reason" class="reject-select">
+                                <option>Select rejection reason</option>
+                                <option>Poor quality</option>
+                                <option>Wrong information</option>
+                                <option>Bad angle</option>
+                                <option>Low resolution</option>
+                                <option>Duplicate photo</option>
+                                <option>Backlit</option>
+                                <option>Poor composition</option>
+                                <option>Bad weather</option>
+                                <option>Over edited</option>
+                                <option>Privacy/Legal concern</option>
+                            </select>
+                            <textarea id="reject-message" placeholder="Message to photographer (optional)"></textarea>
+                            <div class="action-buttons">
+                                <button id="accept-btn" class="btn-accept">✅ Accept</button>
+                                <button id="reject-btn" class="btn-reject">❌ Reject</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Gallery Window Modal -->
+        <div id="gallery-modal" class="modal hidden">
+            <div class="modal-content gallery-content">
+                <div class="modal-header">
+                    <h2>🖼️ Gallery</h2>
+                    <select id="airport-select" class="airport-select">
+                        <option>All Airports</option>
+                    </select>
+                    <button class="close-btn" onclick="closeGalleryWindow()">×</button>
+                </div>
+                <div id="gallery-photos" class="gallery-photos-grid"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="renderer.js"></script>
+</body>
+</html>

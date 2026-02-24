@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Fotoğraf Galerisi</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .gallery { display: flex; flex-wrap: wrap; gap: 20px; }
+        .card { border: 1px solid #ddd; padding: 10px; width: 300px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .card img { width: 100%; height: 200px; object-fit: cover; }
+        .meta { font-size: 0.9em; color: #555; margin-top: 10px; }
+        .nav { margin-bottom: 20px; }
+        .nav a { margin-right: 15px; text-decoration: none; color: #333; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="/">Fotoğraf Yükle</a>
+        <a href="/gallery">Galeri</a>
+    </div>
+
+    <h1>Kabul Edilen Fotoğraflar</h1>
+
+    <div class="gallery">
+        {% for photo in photos %}
+            <div class="card">
+                <img src="{{ photo.url }}" alt="Uçak Fotoğrafı">
+                <div class="meta">
+                    {% if photo.meta %}
+                        <strong>Havaalanı:</strong> {{ photo.meta.airport }}<br>
+                        <strong>Model:</strong> {{ photo.meta.model }}<br>
+                        <strong>Firma:</strong> {{ photo.meta.airline }}<br>
+                        <strong>Tescil:</strong> {{ photo.meta.reg }}<br>
+                        <strong>Fotoğrafçı:</strong> {{ photo.meta.isim }}
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

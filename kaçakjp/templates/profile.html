@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ user.username }} Profili</title>
+</head>
+<body>
+    <h1>{{ user.username }} Profili</h1>
+    <h2>Yüklenen Fotoğraflar</h2>
+
+    <div>
+        {% for photo in user.photos %}
+            <div style="margin:20px;">
+                <img src="{{ photo.url }}" alt="Fotoğraf" width="300"><br>
+                <strong>Uçak:</strong> {{ photo.aircraft }} <br>
+                <strong>Havalimanı:</strong> {{ photo.airport }} <br>
+                <strong>Tarih:</strong> {{ photo.date_taken }} <br>
+                <p>{{ photo.comments|length }} yorum, {{ photo.likes }} beğeni</p>
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

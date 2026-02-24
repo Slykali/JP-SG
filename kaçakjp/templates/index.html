@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JetPhotos Upload</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="text"], input[type="file"] { width: 100%; padding: 8px; box-sizing: border-box; }
+        button { padding: 10px 20px; background-color: #007BFF; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+        .nav { margin-bottom: 20px; }
+        .nav a { margin-right: 15px; text-decoration: none; color: #333; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="/">Fotoğraf Yükle</a>
+        <a href="/gallery">Galeri</a>
+    </div>
+
+    <h1>Fotoğraf Yükle</h1>
+    
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label>İsim:</label>
+            <input type="text" name="isim" required>
+        </div>
+        <div class="form-group">
+            <label>Havaalanı:</label>
+            <input type="text" name="airport" required>
+        </div>
+        <div class="form-group">
+            <label>Uçak Modeli:</label>
+            <input type="text" name="model" required>
+        </div>
+        <div class="form-group">
+            <label>Firma (Airline):</label>
+            <input type="text" name="airline" required>
+        </div>
+        <div class="form-group">
+            <label>Tescil (Reg):</label>
+            <input type="text" name="reg" required>
+        </div>
+        <div class="form-group">
+            <label>Fotoğraf:</label>
+            <input type="file" name="photo" accept="image/*" required>
+        </div>
+        <button type="submit">Yükle</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Paneli</title>
+</head>
+<body>
+    <h1>Admin Paneli</h1>
+    <h2>Onay Bekleyen Fotoğraflar</h2>
+
+    <div>
+        {% for photo in photos %}
+            <div style="margin:20px;">
+                <img src="{{ photo.url }}" alt="Fotoğraf" width="300"><br>
+                <strong>Uçak:</strong> {{ photo.aircraft }} <br>
+                <strong>Havalimanı:</strong> {{ photo.airport }} <br>
+                <strong>Tarih:</strong> {{ photo.date_taken }} <br>
+                <a href="/approve/{{ photo.id }}">Onayla</a> |
+                <a href="/reject/{{ photo.id }}">Reddet</a>
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

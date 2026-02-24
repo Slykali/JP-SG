@@ -1,0 +1,38 @@
+{
+  "productName": "Sky Gallery",
+  "version": "1.0.0",
+  "identifier": "com.skygallery.app",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Sky Gallery - Professional Aircraft Photography",
+        "width": 1600,
+        "height": 1000,
+        "resizable": true,
+        "fullscreen": false,
+        "minWidth": 1200,
+        "minHeight": 800
+      }
+    ],
+    "security": {
+      "csp": null
+    },
+    "withGlobalTauri": false
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "resources": [],
+    "externalBin": [],
+    "copyright": "",
+    "category": "Photo",
+    "shortDescription": "Professional Aircraft Photography Platform",
+    "longDescription": "Sky Gallery - Upload, review, and publish aircraft photos"
+  },
+  "plugins": {}
+}

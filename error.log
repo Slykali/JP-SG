@@ -1,0 +1,6 @@
+2026-02-04 18:51:07,153 - __main__ - INFO - Loaded .env from .env
+2026-02-04 18:51:08,165 - __main__ - INFO - Starting Sky Gallery application...
+2026-02-04 18:51:08,375 - __main__ - INFO - Application window shown
+2026-02-04 18:51:09,788 - httpx - INFO - HTTP Request: GET https://puaoqerutmhupcnqmqzq.supabase.co/rest/v1/photos?select=id&limit=1 "HTTP/2 200 OK"
+qt.qpa.fonts: Populating font family aliases took 220 ms. Replace uses of missing font family "SF Pro Display" with one that exists to avoid this cost. 
+qt.qpa.window: Window position QRect(605,1438 100x30) outside any known screen, using primary screen
